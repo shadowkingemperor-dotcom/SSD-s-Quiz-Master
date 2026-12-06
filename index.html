@@ -1,0 +1,76 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>SSD's Quiz Master</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        
+
+    </head>
+        
+    <body>
+
+
+    <div id="welcome-screen">
+        <div class="container">
+            <h1 id = "site-text">Welcome to SSD's Quiz Master</h1>
+            <p id ="moving-text"> This Page is under development by SSD </p>
+                <p id = "tagline">Test Your Knowledge and Challenge yourself</p>
+        </div>
+        <div class= "Start">
+            <p id ="question">Ready to Play?</p>
+            <p id="tag2">Challenge yourself with questions and check how much you know</p>   
+            </div>
+        <div class ="button">   
+            <button class="button" id="btn">Start Quiz</button>
+            
+        </div>    
+    </div>
+        <div id ="quiz-screen">
+            <div id ="quiz-header">
+                <h2>SSD's Quiz Master</h2>
+            </div>
+            <div id ="quiz-info">
+                <p id="question-num">Question 1 of 10</p>
+                <p id="score">Score: 0</p>
+                    
+            </div>
+            <div id="progress-container">
+                <div id="progress-bar">
+
+                </div>
+            </div>
+            <div id="quiz-content">
+                {% for q in questions %}
+                    <div class="question-item">
+
+                        <h3>{{ q.question }}</h3>
+
+                          <div class="options-item">
+                            {% for option in q.options %}
+                                 <button class="option-btn">{{ option }}</button>
+                                {% endfor %} 
+                        </div>      
+                
+                    </div>
+                {% endfor %}
+            </div>
+    
+                <div id="next-container">
+                    <button id="next-btn">Next Question</button>
+                </div>            
+            
+        </div>
+        <div id="result-screen" style="display: none;">
+            <h2>Quiz Completed!</h2>
+            <h3 id="final-score"></h3>
+            <p id="final-percentage"></p>
+        </div>
+
+
+        
+        <script src="{{ url_for('static', filename='script.js') }}"></script>
+            
+    </body>
+    </html>
