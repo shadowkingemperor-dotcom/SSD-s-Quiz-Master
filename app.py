@@ -1,6 +1,9 @@
 from flask import Flask, render_template, request
 from flask import send_from_directory
 app = Flask(__name__)    
+@app.route('/googleab6556f7bb953a6a.html')
+def google_verification():
+    return send_from_directory(app.static_folder, 'googleab6556f7bb953a6a.html')
 @app.route('/ads.txt')
 def ads_txt():
     return send_from_directory(app.static_folder, 'ads.txt')
