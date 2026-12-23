@@ -7,6 +7,9 @@ def google_verification():
 @app.route('/ads.txt')
 def ads_txt():
     return send_from_directory(app.static_folder, 'ads.txt')
+@app.route('/robots.txt')
+def robots_txt():
+    return send_from_directory(app.static_folder, 'robots.txt')    
 
 questions = [
     {
