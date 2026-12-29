@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ssd-s-quiz-master.onrender.com/sitemap.xml
